@@ -1,0 +1,96 @@
+# ==========================================
+# IDEs and Editors
+# ==========================================
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# Environment Variables and Secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.sample
+
+**/application-local.properties
+**/application-local.yml
+**/application-local.yaml
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# ==========================================
+# Java / Spring Boot Backend
+# ==========================================
+**/target/
+**/build/
+**/out/
+**/.gradle/
+**/bin/
+**/*.class
+**/*.jar
+**/*.war
+
+# Logs
+*.log
+logs/
+
+# ==========================================
+# React / Node.js Frontend
+# ==========================================
+**/node_modules/
+**/dist/
+**/build/
+**/.vite/
+**/.cache/
+**/coverage/
+**/.next/
+**/.turbo/
+
+# Package manager caches
+**/.npm/
+**/.yarn/cache/
+
+# ==========================================
+# Testing and Reports
+# ==========================================
+**/test-results/
+**/playwright-report/
+**/junitreports/
+
+# ==========================================
+# Temporary Files
+# ==========================================
+*.tmp
+*.temp
+*.bak
+*.orig
+*.pid
+*.seed
+
+# ==========================================
+# Local Databases and Backups
+# ==========================================
+*.sqlite
+*.sqlite3
+*.db
+*.sql.bak
+*.dump
+*.backup
+
+# ==========================================
+# OS Files
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
