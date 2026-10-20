@@ -1,4 +1,4 @@
-import { BrowserRouter, Route } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Income from "./pages/Income";
 import Expense from "./pages/Expense";
 import Category from "./pages/Category";
@@ -11,6 +11,7 @@ import { Toaster } from "react-hot-toast";
 const App = () => {
   return (
     <>
+      <Toaster />
       <BrowserRouter>
         <Routes>
           <Route path="/dashboard" element={<Home />}></Route>
@@ -22,7 +23,6 @@ const App = () => {
           <Route path="/signup" element={<Signup />}></Route>
         </Routes>
       </BrowserRouter>
-      <Toaster />
     </>
   );
 };
