@@ -1,7 +1,9 @@
+import Dashboard from "../components/Dashboard";
+import { useUser } from "../hooks/useUser";
+
 const Income = () => {
-  return (
-    <div>Income</div>
-  )
-}
+  useUser();
+  return <Dashboard activeMenu="Income">This is income component</Dashboard>;
+};
 
 export default Income;

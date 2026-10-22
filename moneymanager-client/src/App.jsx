@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import Income from "./pages/Income";
 import Expense from "./pages/Expense";
 import Category from "./pages/Category";
@@ -14,6 +14,7 @@ const App = () => {
       <Toaster />
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<Root />}></Route>
           <Route path="/dashboard" element={<Home />}></Route>
           <Route path="/income" element={<Income />}></Route>
           <Route path="/expense" element={<Expense />}></Route>
@@ -26,5 +27,14 @@ const App = () => {
     </>
   );
 };
+
+const Root = () => {
+  const isAuthenticated = !!localStorage.getItem("token");
+  return isAuthenticated ? (
+    <Navigate to="/dashboard" />
+  ) : (
+    <Navigate to="/login" />
+  )
+}
 
 export default App;
