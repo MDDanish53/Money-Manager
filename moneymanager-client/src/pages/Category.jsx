@@ -28,7 +28,6 @@ const Category = () => {
     try {
       const response = await axiosConfig.get(API_ENDPOINTS.GET_ALL_CATEGORIES);
       if (response.status === 200) {
-        console.log("categories", response.data);
         setCategoryData(response.data);
       }
     } catch (error) {
@@ -120,7 +119,7 @@ const Category = () => {
           <h2 className="text-2xl font-semibold">All Categories</h2>
           <button
             onClick={() => setOpenAddCategoryModal(true)}
-            className="bg-green-100 hover:bg-green-200 text-green-700 hover:text-green-600 font-medium px-4 py-2 rounded-md transition-colors duration-200 flex items-center gap-1 cursor-pointer"
+            className="flex items-center gap-1.5 rounded-md bg-green-100 px-4 py-2 font-semibold text-green-700 transition-colors duration-200 hover:bg-green-200 hover:text-green-800 cursor-pointer"
           >
             <Plus size={15} />
             Add Category
