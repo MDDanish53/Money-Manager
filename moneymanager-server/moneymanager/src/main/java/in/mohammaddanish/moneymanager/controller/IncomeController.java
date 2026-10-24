@@ -1,6 +1,5 @@
 package in.mohammaddanish.moneymanager.controller;
 
-import in.mohammaddanish.moneymanager.dto.ExpenseDTO;
 import in.mohammaddanish.moneymanager.dto.IncomeDTO;
 import in.mohammaddanish.moneymanager.service.IncomeService;
 import lombok.RequiredArgsConstructor;

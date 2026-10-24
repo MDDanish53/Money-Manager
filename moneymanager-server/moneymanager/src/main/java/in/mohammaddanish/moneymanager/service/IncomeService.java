@@ -1,9 +1,7 @@
 package in.mohammaddanish.moneymanager.service;
 
-import in.mohammaddanish.moneymanager.dto.ExpenseDTO;
 import in.mohammaddanish.moneymanager.dto.IncomeDTO;
 import in.mohammaddanish.moneymanager.entity.CategoryEntity;
-import in.mohammaddanish.moneymanager.entity.ExpenseEntity;
 import in.mohammaddanish.moneymanager.entity.IncomeEntity;
 import in.mohammaddanish.moneymanager.entity.ProfileEntity;
 import in.mohammaddanish.moneymanager.repository.CategoryRepository;
