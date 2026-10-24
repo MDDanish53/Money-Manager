@@ -25,7 +25,7 @@ export const addThousandSeparator = (num) => {
   return fractionalPart ? `${integerPart}.${fractionalPart}` : integerPart;
 }
 
-export const prepareIncomeLineChartData = (transactions) => {
+export const prepareLineChartData = (transactions) => {
   const groupedData = {};
 
   transactions.forEach((transaction) => {

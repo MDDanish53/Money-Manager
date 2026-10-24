@@ -1,15 +1,14 @@
-import toast from "react-hot-toast";
-import Dashboard from "../components/Dashboard";
-import { useUser } from "../hooks/useUser";
-import { axiosConfig } from "../util/axiosConfig";
 import { useEffect, useState } from "react";
-import IncomeList from "../components/IncomeList";
-import { API_ENDPOINTS } from "../util/apiEndpoints";
-import { Plus } from "lucide-react";
-import Modal from "../components/Modal";
+import toast from "react-hot-toast";
 import AddIncomeForm from "../components/AddIncomeForm";
+import Dashboard from "../components/Dashboard";
 import DeleteAlert from "../components/DeleteAlert";
+import IncomeList from "../components/IncomeList";
 import IncomeOverview from "../components/IncomeOverview";
+import Modal from "../components/Modal";
+import { useUser } from "../hooks/useUser";
+import { API_ENDPOINTS } from "../util/apiEndpoints";
+import { axiosConfig } from "../util/axiosConfig";
 
 const Income = () => {
   useUser();
@@ -125,6 +124,44 @@ const Income = () => {
     }
   };
 
+  const handleDownloadIncomeDetails = async () => {
+    try {
+      const response = await axiosConfig.get(
+        API_ENDPOINTS.INCOME_EXCEL_DOWNLOAD,
+        {
+          responseType: "blob",
+        },
+      );
+      let filename = "income_details.xlsx";
+      const url = window.URL.createObjectURL(new Blob([response.data]));
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", filename);
+      document.body.appendChild(link);
+      link.click();
+      link.parentNode.removeChild(link);
+      window.URL.revokeObjectURL(url);
+      toast.success("Income details downloaded successfully!");
+    } catch (error) {
+      console.error("Error downloading income details: ", error);
+      toast.error(
+        error.response?.data?.message || "Failed to download income details",
+      );
+    }
+  };
+
+  const handleEmailIncomeDetails = async () => {
+    try {
+      const response = await axiosConfig.get(API_ENDPOINTS.EMAIL_INCOME);
+      if (response.status === 200) {
+        toast.success("Income details emailed successfully!");
+      }
+    } catch (error) {
+      console.error("Error emailing income details: ", error);
+      toast.error(error.response?.data?.message || "Failed to email income");
+    }
+  };
+
   useEffect(() => {
     fetchIncomeDetails();
     fetchIncomeCategories();
@@ -136,12 +173,17 @@ const Income = () => {
         <div className="grid grid-cols-1 gap-6">
           <div className="">
             {/* Overview for income with line chart */}
-            
-            <IncomeOverview transactions={incomeData} onAddIncome={() => setOpenAddIncomeModal(true)} />
+
+            <IncomeOverview
+              transactions={incomeData}
+              onAddIncome={() => setOpenAddIncomeModal(true)}
+            />
           </div>
           <IncomeList
             transactions={incomeData}
             onDelete={(id) => setOpenDeleteAlert({ show: true, data: id })}
+            onDownload={handleDownloadIncomeDetails}
+            onEmail={handleEmailIncomeDetails}
           />
           {/* Add Income Modal */}
           <Modal
