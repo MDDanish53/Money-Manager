@@ -2,8 +2,10 @@ import { useContext } from "react";
 import Menubar from "./Menubar";
 import Sidebar from "./Sidebar";
 import { AppContext } from "../context/AppContext";
+import { useUser } from "../hooks/useUser";
 
 const Dashboard = ({ children, activeMenu }) => {
+  useUser();
   const { user } = useContext(AppContext);
   return (
     <div>

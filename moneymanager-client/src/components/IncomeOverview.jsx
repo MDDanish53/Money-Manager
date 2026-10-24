@@ -1,13 +1,13 @@
-import { useEffect, useState } from "react";
-import { prepareIncomeLineChartData } from "../util/util";
-import CustomLineChart from "./CustomLineChart";
 import { Plus } from "lucide-react";
+import { useEffect, useState } from "react";
+import { prepareLineChartData } from "../util/util";
+import CustomLineChart from "./CustomLineChart";
 
 const IncomeOverview = ({ transactions, onAddIncome }) => {
   const [chartData, setChartData] = useState([]);
 
   useEffect(() => {
-    const result = prepareIncomeLineChartData(transactions);
+    const result = prepareLineChartData(transactions);
     setChartData(result);
 
     return () => {};
