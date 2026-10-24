@@ -4,23 +4,24 @@ import moment from "moment";
 import { useState } from "react";
 
 const IncomeList = ({ transactions, onDelete, onDownload, onEmail }) => {
-  const [loading, setLoading] = useState(false);
+  const [downloadLoader, setDownloadLoader] = useState(false);
+  const [mailLoader, setMailLoader] = useState(false);
 
   const handleDownload = async () => {
-    setLoading(true);
+    setDownloadLoader(true);
     try {
       await onDownload();
     } finally {
-      setLoading(false);
+      setDownloadLoader(false);
     }
   };
 
   const handleEmail = async () => {
-    setLoading(true);
+    setMailLoader(true);
     try {
       await onEmail();
     } finally {
-      setLoading(false);
+      setMailLoader(false);
     }
   };
 
@@ -31,11 +32,11 @@ const IncomeList = ({ transactions, onDelete, onDownload, onEmail }) => {
 
         <div className="flex items-center justify-end gap-2">
           <button
-            disabled={loading}
+            disabled={mailLoader}
             onClick={handleEmail}
             className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600 cursor-pointer transition-colors"
           >
-            {loading ? (
+            {mailLoader ? (
               <>
                 <LoaderCircle className="w-4 h-4 animate-spin" />
                 Emailing...
@@ -49,11 +50,11 @@ const IncomeList = ({ transactions, onDelete, onDownload, onEmail }) => {
           </button>
 
           <button
-            disabled={loading}
+            disabled={downloadLoader}
             onClick={handleDownload}
             className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600 cursor-pointer transition-colors"
           >
-            {loading ? (
+            {downloadLoader ? (
               <>
                 <LoaderCircle className="w-4 h-4 animate-spin" />
                 Downloading...

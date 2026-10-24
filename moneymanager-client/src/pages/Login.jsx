@@ -98,7 +98,7 @@ const Login = () => {
             )}
             <button
               disabled={isLoading}
-              className={`btn-primary w-full py-3 text-lg bg-purple-800 hover:bg-purple-600 rounded-md font-bold text-white flex items-center justify-center gap-2 ${isLoading ? "opacity-60 cursor-not-allowed" : ""}`}
+              className={`cursor-pointer btn-primary w-full py-3 text-lg bg-purple-800 hover:bg-purple-600 rounded-md font-bold text-white flex items-center justify-center gap-2 ${isLoading ? "opacity-60 cursor-not-allowed" : ""}`}
               type="submit"
             >
               {isLoading ? (
