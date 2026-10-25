@@ -1,5 +1,7 @@
 package in.mohammaddanish.moneymanager.util;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -14,6 +16,8 @@ import java.util.Date;
 
 @Component
 public class JwtUtil {
+
+    private static final Logger logger = LoggerFactory.getLogger(JwtUtil.class);
 
     @Value("${jwt.secret}")
     private String secret;
@@ -59,10 +63,15 @@ public class JwtUtil {
     }
 
     public boolean validateToken(String token, UserDetails userDetails) {
-        final String username = extractUsername(token);
-
-        return username.equals(userDetails.getUsername())
-                && !isTokenExpired(token);
+        try {
+            final String username = extractUsername(token);
+            boolean expired = isTokenExpired(token);
+            logger.info("Validating token - username: {}, expired: {}, serverTime: {}", username, expired, new Date());
+            return username.equals(userDetails.getUsername()) && !expired;
+        } catch (Exception e) {
+            logger.error("Token validation failed: {}", e.getMessage());
+            return false;
+        }
     }
 
 }
