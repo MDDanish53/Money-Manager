@@ -30,6 +30,7 @@ public class JwtRequestFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         final String authHeader = request.getHeader("Authorization");
+        logger.info("Incoming request: {} {}, Auth header present: {}", request.getMethod(), request.getRequestURI(), authHeader != null);
         String email = null;
         String jwt = null;
 

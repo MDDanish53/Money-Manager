@@ -38,5 +38,5 @@ export const useUser = () => {
       isMounted = false;
     }
 
-  }, [setUser, clearUser, navigate])
+  }, [user, setUser, clearUser, navigate])
 }
