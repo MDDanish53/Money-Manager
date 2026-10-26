@@ -4,6 +4,7 @@ import moment from "moment";
 import { useState } from "react";
 
 const ExpenseList = ({ transactions, onDelete, onDownload, onEmail }) => {
+  const isEmpty = !transactions || transactions.length === 0;
   const [downloadLoader, setDownloadLoader] = useState(false);
   const [mailLoader, setMailLoader] = useState(false);
 
@@ -32,9 +33,11 @@ const ExpenseList = ({ transactions, onDelete, onDownload, onEmail }) => {
 
         <div className="flex items-center justify-end gap-2">
           <button
-            disabled={mailLoader}
+            disabled={mailLoader || isEmpty}
             onClick={handleEmail}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600 cursor-pointer transition-colors"
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm transition-colors ${
+              isEmpty ? "opacity-40 cursor-not-allowed text-gray-400" : "text-gray-700 hover:bg-purple-50 hover:text-purple-600 cursor-pointer"
+            }`}
           >
             {mailLoader ? (
               <>
@@ -50,9 +53,11 @@ const ExpenseList = ({ transactions, onDelete, onDownload, onEmail }) => {
           </button>
 
           <button
-            disabled={downloadLoader}
+            disabled={downloadLoader || isEmpty}
             onClick={handleDownload}
-            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 hover:bg-purple-50 hover:text-purple-600 cursor-pointer transition-colors"
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm transition-colors ${
+              isEmpty ? "opacity-40 cursor-not-allowed text-gray-400" : "text-gray-700 hover:bg-purple-50 hover:text-purple-600 cursor-pointer"
+            }`}
           >
             {downloadLoader ? (
               <>
