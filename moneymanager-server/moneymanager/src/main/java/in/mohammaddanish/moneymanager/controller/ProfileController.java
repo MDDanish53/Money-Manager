@@ -4,9 +4,11 @@ import in.mohammaddanish.moneymanager.dto.AuthDTO;
 import in.mohammaddanish.moneymanager.dto.ProfileDTO;
 import in.mohammaddanish.moneymanager.service.ProfileService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.view.RedirectView;
 
 import java.util.Map;
 
@@ -22,19 +24,24 @@ public class ProfileController {
         return ResponseEntity.status(HttpStatus.CREATED).body(registeredProfile);
     }
 
+    @Value("${app.frontend.url}")
+    private String frontendUrl;
+
     @GetMapping("/activate")
-    public ResponseEntity<String> activateProfile(@RequestParam String token) {
+    public RedirectView activateProfile(@RequestParam String token) {
         boolean isActivated = profileService.activateProfile(token);
-        if(isActivated) {
-            return ResponseEntity.ok("Profile activated successfully!");
-        } else {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Activation token not found or already used");
-        }
+        String redirectUrl = frontendUrl + (isActivated ? "/activate?status=success" : "/activate?status=failed");
+        return new RedirectView(redirectUrl);
     }
 
     @PostMapping("/login")
     public ResponseEntity<Map<String, Object>> login(@RequestBody AuthDTO authDTO) {
         try {
+            if(!profileService.emailExists(authDTO.getEmail())) {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of(
+                        "message", "Invalid email or password"
+                ));
+            }
             if(!profileService.isAccountActive(authDTO.getEmail())) {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN).body(Map.of(
                         "message", "Account is not active. Please activate it by clicking the link sent to your provided email"

@@ -75,6 +75,10 @@ public class ProfileService {
                 }).orElse(false);
     }
 
+    public boolean emailExists(String email) {
+        return profileRepository.findByEmail(email).isPresent();
+    }
+
     public boolean isAccountActive(String email) {
         return profileRepository.findByEmail(email)
                 .map(ProfileEntity::getIsActive)
