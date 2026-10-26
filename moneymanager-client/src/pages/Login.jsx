@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { assets } from "../assets/assets";
 import Input from "../components/Input";
 import { axiosConfig } from "../util/axiosConfig";
@@ -15,8 +15,9 @@ const Login = () => {
   const [error, setError] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const { setUser } = useContext(AppContext);
-
   const navigate = useNavigate();
+  const location = useLocation();
+  const justRegistered = location.state?.registered;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -74,6 +75,11 @@ const Login = () => {
           <p className="text-sm text-slate-700 text-center mb-8">
             Please enter your details to login
           </p>
+          {justRegistered && (
+            <div className="mb-4 p-3 bg-blue-50 border border-blue-200 rounded-lg text-sm text-blue-800 text-center">
+              Account created! Please check your email and click the activation link before logging in.
+            </div>
+          )}
           <form onSubmit={handleSubmit} className="space-y-4">
             <Input
               value={email}

@@ -52,7 +52,7 @@ const Signup = () => {
       })
       if(response.status === 201) {
         toast.success("Profile created successfully.");
-        navigate("/login");
+        navigate("/login", { state: { registered: true } });
       }
     } catch (error) {
       console.error("Something went wrong", error);

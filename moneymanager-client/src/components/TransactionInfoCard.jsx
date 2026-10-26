@@ -27,7 +27,7 @@ const TransactionInfoCard = ({icon, title, date, amount, type, hideDeleteBtn, on
               <Trash2 size={18} />
             </button>
           )}
-          <div className={`flex items-center gap-2 px-3 py-1.5 rounded-md ${getAmountStyles()}`}>
+          <div className={`flex items-center gap-1.5 px-2 py-1.5 rounded-md whitespace-nowrap ${getAmountStyles()}`}>
             <h6 className="text-xs font-medium">
               {type === 'income' ? '+' : '-'} ₹{addThousandSeparator(amount)}
             </h6>

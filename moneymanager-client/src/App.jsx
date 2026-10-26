@@ -6,6 +6,7 @@ import Home from "./pages/Home";
 import Filter from "./pages/Filter";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+import Activate from "./pages/Activate";
 import { Toaster } from "react-hot-toast";
 
 const App = () => {
@@ -22,6 +23,7 @@ const App = () => {
           <Route path="/filter" element={<Filter />}></Route>
           <Route path="/login" element={<Login />}></Route>
           <Route path="/signup" element={<Signup />}></Route>
+          <Route path="/activate" element={<Activate />}></Route>
         </Routes>
       </BrowserRouter>
     </>

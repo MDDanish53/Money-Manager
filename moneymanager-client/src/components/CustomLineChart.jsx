@@ -47,11 +47,11 @@ const CustomTooltip = ({ active, payload }) => {
 
 const CustomLineChart = ({ data = [] }) => {
   return (
-    <div className="h-[380px] w-full">
+    <div className="h-[220px] sm:h-[380px] w-full">
       <ResponsiveContainer width="100%" height="100%">
         <AreaChart
           data={data}
-          margin={{ top: 20, right: 10, left: 10, bottom: 5 }}
+          margin={{ top: 20, right: 5, left: 0, bottom: 20 }}
         >
           <defs>
             <linearGradient id="incomeGradient" x1="0" y1="0" x2="0" y2="1">
@@ -66,16 +66,16 @@ const CustomLineChart = ({ data = [] }) => {
             dataKey="month"
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "#525252", fontSize: 13 }}
-            dy={8}
+            tick={{ fill: "#525252", fontSize: 11 }}
+            dy={12}
           />
 
           <YAxis
             axisLine={false}
             tickLine={false}
-            tick={{ fill: "#525252", fontSize: 13 }}
+            tick={{ fill: "#525252", fontSize: 11 }}
             tickFormatter={(value) => value.toLocaleString("en-IN")}
-            width={65}
+            width={55}
             domain={[0, "auto"]}
             tickCount={5}
           />

@@ -20,5 +20,6 @@ export const API_ENDPOINTS = {
   EMAIL_INCOME: "/email/income-excel",
   EMAIL_EXPENSE: "/email/expense-excel",
   APPLY_FILTER: "/filter",
+  DASHBOARD_DATA: "/dashboard",
   UPLOAD_IMAGE: `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUDNAME}/image/upload`
 }

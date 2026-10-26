@@ -53,7 +53,7 @@ const Filter = () => {
           <div className="flex items-center justify-between mb-4">
             <h5 className="text-lg font-semibold">Select the filters</h5>
           </div>
-          <form className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-6 gap-4">
+          <form className="grid grid-cols-2 gap-3">
             <div>
               <label className="block text-sm font-medium mb-1" htmlFor="type">
                 Type
@@ -116,7 +116,7 @@ const Filter = () => {
                 <option value="category">Category</option>
               </select>
             </div>
-            <div>
+            <div className="col-span-2">
               <label
                 htmlFor="sortorder"
                 className="block text-sm font-medium mb-1"
@@ -133,7 +133,7 @@ const Filter = () => {
                 <option value="desc">Descending</option>
               </select>
             </div>
-            <div className="sm:col-span-1 md:col-span-1 flex items-end">
+            <div className="col-span-2 flex items-end gap-2">
               <div className="w-full">
                 <label
                   htmlFor="keyword"
