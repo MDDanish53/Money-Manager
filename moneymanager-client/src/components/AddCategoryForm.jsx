@@ -13,17 +13,16 @@ const AddCategoryForm = ({ onAddCategory, initialCategoryData, isEditing }) => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if(isEditing && initialCategoryData) {
+    if (isEditing && initialCategoryData) {
       setCategory(initialCategoryData);
     } else {
       setCategory({
         name: "",
         type: "income",
         icon: "",
-      })
+      });
     }
-
-  }, [isEditing, initialCategoryData])
+  }, [isEditing, initialCategoryData]);
 
   const categoryTypeOptions = [
     { value: "income", label: "Income" },
@@ -56,13 +55,16 @@ const AddCategoryForm = ({ onAddCategory, initialCategoryData, isEditing }) => {
         placeholder="e.g., Freelance, Salary, Groceries"
         type="text"
       />
-      <Input
-        label="Category Type"
-        value={category.type}
-        onChange={({ target }) => handleChange("type", target.value)}
-        isSelect={true}
-        options={categoryTypeOptions}
-      />
+      {!isEditing && (
+        <Input
+          label="Category Type"
+          value={category.type}
+          onChange={({ target }) => handleChange("type", target.value)}
+          isSelect={true}
+          options={categoryTypeOptions}
+        />
+      )}
+
       <div className="flex justify-end mt-6">
         <button
           type="button"
@@ -76,7 +78,7 @@ const AddCategoryForm = ({ onAddCategory, initialCategoryData, isEditing }) => {
               {isEditing ? "Updating..." : "Adding..."}
             </>
           ) : (
-            <>{isEditing ? "Update Category" : "Add Category" }</>
+            <>{isEditing ? "Update Category" : "Add Category"}</>
           )}
         </button>
       </div>
