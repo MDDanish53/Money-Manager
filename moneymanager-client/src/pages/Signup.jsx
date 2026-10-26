@@ -63,78 +63,96 @@ const Signup = () => {
   }
 
   return (
-    <div className="h-screen w-full relative flex items-center justify-center overflow-hidden">
-      {/* Background image with blur */}
-      <img
-        src={assets.login_bg}
-        alt="Background"
-        className="absolute inset-0 w-full h-full object-cover filter blur-sm"
-      />
-      <div className="relative z-10 w-full max-w-lg px-6">
-        <div className="bg-white bg-opacity-95 backdrop-blur-sm rounded-lg shadow-2xl p-8 max-h-[90vh] overflow-y-auto">
-          <h3 className="text-2xl font-semibold text-black text-center mb-2">
-            Create An Account
-          </h3>
-          <p className="text-sm text-slate-700 text-center mb-8">
-            Start tracking your spendings by joining with us.
-          </p>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="flex justify-center mb-6">
-              <ProfilePhotoSelector image={profilePhoto} setImage={setProfilePhoto} />
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <Input
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                label="Full Name"
-                placeholder="John Doe"
-                type="text"
-              />
-              <Input
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                label="Email Address"
-                placeholder="name@gmail.com"
-                type="text"
-              />
-              <div className="col-span-2">
-                <Input
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  label="Password"
-                  placeholder="**********"
-                  type="password"
-                />
-              </div>
-            </div>
-            {error && (
-              <p className="text-red-800 text-sm text-center bg-red-50 p-2 rounded">
-                {error}
-              </p>
-            )}
-            <button
-              disabled={isLoading}
-              className={`cursor-pointer btn-primary w-full py-3 text-lg bg-purple-800 hover:bg-purple-600 rounded-md font-bold text-white flex items-center justify-center gap-2 ${isLoading ? 'opacity-60 cursor-not-allowed' : ''}`}
-              type="submit"
-            >
-              {isLoading ? (<>
-                <LoaderCircle className="animate-spin w-5 h-5" />
-                Signing Up...
-              </>) : ("SIGN UP")}
-            </button>
-            <p className="text-sm text-slate-800 text-center mt-6">
-              Already have an account?
-              <Link
-                to="/login"
-                className="font-md text-primary underline hover:text-primary-dark transition-colors"
-              >
-                Login
-              </Link>
-            </p>
-          </form>
+<div className="relative flex min-h-screen w-full items-center justify-center overflow-x-hidden px-4 py-6 sm:px-6 sm:py-8">
+  {/* Background image */}
+  <img
+    src={assets.login_bg}
+    alt="Background"
+    className="absolute inset-0 h-full w-full object-cover blur-sm"
+  />
+
+  <div className="relative z-10 w-full max-w-lg">
+    <div className="max-h-[calc(100dvh-3rem)] overflow-y-auto rounded-xl bg-white/95 p-5 shadow-2xl backdrop-blur-sm sm:max-h-[90dvh] sm:p-8">
+      <h3 className="mb-2 text-center text-xl font-semibold text-black sm:text-2xl">
+        Create An Account
+      </h3>
+
+      <p className="mb-6 text-center text-sm text-slate-700 sm:mb-8">
+        Start tracking your spendings by joining with us.
+      </p>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="mb-5 flex justify-center">
+          <ProfilePhotoSelector
+            image={profilePhoto}
+            setImage={setProfilePhoto}
+          />
         </div>
-      </div>
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <Input
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            label="Full Name"
+            placeholder="John Doe"
+            type="text"
+          />
+
+          <Input
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            label="Email Address"
+            placeholder="name@gmail.com"
+            type="email"
+          />
+
+          <div className="min-w-0 sm:col-span-2">
+            <Input
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              label="Password"
+              placeholder="**********"
+              type="password"
+            />
+          </div>
+        </div>
+
+        {error && (
+          <p className="rounded bg-red-50 p-2 text-center text-sm text-red-800">
+            {error}
+          </p>
+        )}
+
+        <button
+          disabled={isLoading}
+          className={`flex w-full items-center justify-center gap-2 rounded-md bg-purple-800 py-3 text-base font-bold text-white transition-colors hover:bg-purple-600 sm:text-lg ${
+            isLoading ? "cursor-not-allowed opacity-60" : "cursor-pointer"
+          }`}
+          type="submit"
+        >
+          {isLoading ? (
+            <>
+              <LoaderCircle className="h-5 w-5 animate-spin" />
+              Signing Up...
+            </>
+          ) : (
+            "SIGN UP"
+          )}
+        </button>
+
+        <p className="mt-5 flex flex-wrap items-center justify-center gap-1 text-center text-sm text-slate-800 sm:mt-6">
+          <span>Already have an account?</span>
+          <Link
+            to="/login"
+            className="font-medium text-primary underline transition-colors hover:text-primary-dark"
+          >
+            Login
+          </Link>
+        </p>
+      </form>
     </div>
+  </div>
+</div>
   );
 };
 
