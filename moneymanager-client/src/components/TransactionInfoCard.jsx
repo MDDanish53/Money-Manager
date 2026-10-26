@@ -1,9 +1,22 @@
-import { Trash2, TrendingDown, TrendingUp, UtensilsCrossed } from "lucide-react";
+import {
+  Trash2,
+  TrendingDown,
+  TrendingUp,
+  UtensilsCrossed,
+} from "lucide-react";
 import { addThousandSeparator } from "../util/util";
 
-const TransactionInfoCard = ({icon, title, date, amount, type, hideDeleteBtn, onDelete}) => {
-
-  const getAmountStyles = () => type === 'income' ? 'bg-green-50 text-green-800' : 'bg-red-50 text-red-800';
+const TransactionInfoCard = ({
+  icon,
+  title,
+  date,
+  amount,
+  type,
+  hideDeleteBtn,
+  onDelete,
+}) => {
+  const getAmountStyles = () =>
+    type === "income" ? "bg-green-50 text-green-800" : "bg-red-50 text-red-800";
 
   return (
     <div className="group relative flex items-center gap-4 mt-2 p-3 rounded-lg hover:bg-gray-100/60">
@@ -23,23 +36,29 @@ const TransactionInfoCard = ({icon, title, date, amount, type, hideDeleteBtn, on
 
         <div className="flex items-center gap-2">
           {!hideDeleteBtn && (
-            <button onClick={onDelete} className="text-gray-400 hover:text-red-800 opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+            <button
+              onClick={onDelete}
+              className="text-gray-400 hover:text-red-800 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity cursor-pointer"
+            >
               <Trash2 size={18} />
             </button>
           )}
-          <div className={`flex items-center gap-1.5 px-2 py-1.5 rounded-md whitespace-nowrap ${getAmountStyles()}`}>
+          <div
+            className={`flex items-center gap-1.5 px-2 py-1.5 rounded-md whitespace-nowrap ${getAmountStyles()}`}
+          >
             <h6 className="text-xs font-medium">
-              {type === 'income' ? '+' : '-'} ₹{addThousandSeparator(amount)}
+              {type === "income" ? "+" : "-"} ₹{addThousandSeparator(amount)}
             </h6>
-            {type === 'income' ? (
+            {type === "income" ? (
               <TrendingUp size={15} />
-            ) : (<TrendingDown size={15} />)}
+            ) : (
+              <TrendingDown size={15} />
+            )}
           </div>
         </div>
       </div>
-
     </div>
-  )
+  );
 };
 
 export default TransactionInfoCard;
