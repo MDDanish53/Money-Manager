@@ -45,7 +45,7 @@ public class EmailController {
                 "Your Expense Report - Money Manager",
                 "Please find your expense report attached. Thank you for using MoneyManager!",
                 baos.toByteArray(),
-                "income.xlsx"
+                "expense.xlsx"
         );
         return ResponseEntity.ok(null);
     }
